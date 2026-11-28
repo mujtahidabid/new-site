@@ -3,7 +3,7 @@
     --paper:#F5F3EE;
     --line: rgba(17,17,16,0.14);
     --muted:#7a776f;
-    --dot: rgba(20,19,17,0.13);
+    --dot: #00000037;
   }
   *{margin:0;padding:0;box-sizing:border-box;}
   html{
@@ -133,30 +133,27 @@
 
   /* ---------- marquee ---------- */
   .marquee{
+    --strip-h: 2.8rem;                 /* strip height - raise it to make the runners bigger */
+    --tile: calc(var(--strip-h) * 0.7838); /* width of one GIF tile (GIF is 348x444) */
     position:absolute;
     bottom:0; left:0; width:100%;
+    height:calc(var(--strip-h) + 1px);
     border-top:1px solid var(--line);
     overflow:hidden;
-    padding:0.9rem 0;
   }
   .marquee-track{
-    display:flex;
-    width:max-content;
-    animation:marquee 24s linear infinite;
-  }
-  .marquee-track span{
-    font-family:'Archivo',sans-serif;
-    font-weight:700;
-    font-size:0.85rem;
-    letter-spacing:0.05em;
-    text-transform:uppercase;
-    color:var(--muted);
-    padding:0 1.2rem;
-    white-space:nowrap;
+    position:absolute;
+    top:0; bottom:0;
+    left:calc(var(--tile) * -1);       /* one spare tile off-screen so the loop is seamless */
+    width:calc(100% + var(--tile));
+    background:url('assests/runner.gif') repeat-x left center / auto 100%;
+    animation:marquee 1.2s linear infinite;  /* left -> right */
+    will-change:transform;
+    pointer-events:none;
   }
   @keyframes marquee{
     from{transform:translateX(0);}
-    to{transform:translateX(-50%);}
+    to{transform:translateX(var(--tile));}
   }
 
   /* ---------- work section ---------- */
