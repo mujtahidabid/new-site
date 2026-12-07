@@ -24,6 +24,11 @@
 <div id="smooth-content">
 
   <section class="hero">
+    <!-- background video: covers the whole first screen -->
+    <div class="hero-video-wrap" aria-hidden="true">
+      <video class="hero-video" src="assests/hero-bg.mp4" autoplay muted loop playsinline preload="auto"></video>
+    </div>
+
     <span class="giant-letter n">M</span>
     <span class="giant-letter v">A</span>
 
@@ -38,13 +43,12 @@
       <span class="line"></span>
       <span>Sroll down</span>
     </div>
-
-    <div class="marquee" role="img" aria-label="Animated runner made of code characters, scrolling">
-      <div class="marquee-track"></div>
-    </div>
   </section>
 
   <section class="work">
+    <!-- big faded ASCII donut behind the whole links section -->
+    <pre class="work-donut" id="donut" aria-hidden="true"></pre>
+
     <div class="work-head">
       <div>
         <div class="work-eyebrow">A few links</div>
@@ -129,5 +133,6 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="script.js"></script>
+<script src="donut.js"></script>
 </body>
 </html>
