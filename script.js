@@ -36,6 +36,15 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
 
   /* ---- everything below only starts once the preloader (if present) clears ---- */
   function startSite(){
+    const heroVideo = document.querySelector('.hero-video');
+    if(heroVideo && !reduceMotion){
+      heroVideo.loop = true; // endless loop
+      heroVideo.play().catch(() => {});
+      // save battery: pause when the hero is off-screen
+      new IntersectionObserver(es => {
+        es[0].isIntersecting ? heroVideo.play().catch(() => {}) : heroVideo.pause();
+      }).observe(heroVideo);
+    }
     if(!reduceMotion){ initSmoothScroll(); }
     playHeroEntrance();
   }
