@@ -4,6 +4,14 @@
     --line: rgba(17,17,16,0.14);
     --muted:#7a776f;
     --dot: #00000037;
+
+    /* ===== HERO VIDEO CONTROLS (tweak these) ===== */
+    --video-opacity: 0.22;                 /* 0 = invisible, 1 = full strength */
+    --video-filter: grayscale(1) contrast(1.1); /* set to 'none' for full colour */
+    --video-blend: multiply;               /* multiply blends it into the paper; use normal if you prefer */
+    --donut-opacity: 0.11;                 /* big donut behind the links section */
+    --donut-size: 1.3vw;                   /* donut scale (font-size of the ascii grid) */
+    --donut-y: 25rem;                      /* vertical centre of the donut, measured from the top of the links section */
   }
   *{margin:0;padding:0;box-sizing:border-box;}
   html{
@@ -64,6 +72,7 @@
   .hero{
     position:relative;
     min-height:100vh;
+    min-height:100svh;
     display:flex;
     flex-direction:column;
     justify-content:center;
@@ -71,6 +80,26 @@
     padding:7rem 1.5rem 4rem;
     overflow:hidden;
   }
+  /* ---------- hero background video ---------- */
+  .hero-video-wrap{
+    position:absolute;
+    inset:0;                                     /* covers the whole first screen */
+    overflow:hidden;
+    z-index:0;
+    pointer-events:none;
+  }
+  .hero-video{
+    width:100%; height:100%;
+    object-fit:cover;
+    display:block;
+    opacity:var(--video-opacity);
+    filter:var(--video-filter);
+    mix-blend-mode:var(--video-blend);
+  }
+  @media (prefers-reduced-motion: reduce){
+    .hero-video-wrap{ display:none; }
+  }
+
   .giant-letter{
     position:absolute;
     font-family:'Archivo',sans-serif;
@@ -109,7 +138,7 @@
 
   .scroll-cue{
     position:absolute;
-    bottom:5.5rem; left:50%;
+    bottom:2.2rem; left:50%;
     transform:translateX(-50%);
     display:flex; flex-direction:column; align-items:center;
     gap:0.6rem;
@@ -131,31 +160,6 @@
     100%{transform:scaleY(0.2); transform-origin:bottom;}
   }
 
-  /* ---------- marquee ---------- */
-  .marquee{
-    --strip-h: 2.8rem;                 /* strip height - raise it to make the runners bigger */
-    --tile: calc(var(--strip-h) * 0.7838); /* width of one GIF tile (GIF is 348x444) */
-    position:absolute;
-    bottom:0; left:0; width:100%;
-    height:calc(var(--strip-h) + 1px);
-    border-top:1px solid var(--line);
-    overflow:hidden;
-  }
-  .marquee-track{
-    position:absolute;
-    top:0; bottom:0;
-    left:calc(var(--tile) * -1);       /* one spare tile off-screen so the loop is seamless */
-    width:calc(100% + var(--tile));
-    background:url('assests/runner.gif') repeat-x left center / auto 100%;
-    animation:marquee 1.2s linear infinite;  /* left -> right */
-    will-change:transform;
-    pointer-events:none;
-  }
-  @keyframes marquee{
-    from{transform:translateX(0);}
-    to{transform:translateX(var(--tile));}
-  }
-
   /* ---------- work section ---------- */
   .work{
     position:relative;
@@ -164,6 +168,25 @@
     background-size:22px 22px;
     padding:6rem clamp(1.2rem,5vw,4rem) 8rem;
   }
+  .work{ overflow:hidden; isolation:isolate; }
+  .work > *:not(.work-donut){ position:relative; z-index:1; }
+  .work-donut{
+    position:absolute !important;
+    top:var(--donut-y); left:50%;
+    transform:translate(-50%,-50%);
+    z-index:0 !important;
+    margin:0;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:var(--donut-size);
+    line-height:1.15;
+    color:var(--ink);
+    opacity:var(--donut-opacity);
+    white-space:pre;
+    pointer-events:none; user-select:none;
+  }
+  @media (max-width:1023px){ :root{ --donut-size:2.1vw; --donut-y:22rem; } }
+  @media (max-width:640px){ :root{ --donut-size:3.3vw; --donut-opacity:0.1; --donut-y:17rem; } }
+
   .work-head{
     display:flex;
     justify-content:space-between;
@@ -340,7 +363,6 @@
 
 
   @media (prefers-reduced-motion: reduce){
-    .marquee-track{ animation:none; }
     .scroll-cue .line{ animation:none; }
     .blog-svg-text{ animation:none; stroke-dashoffset:0; fill:var(--ink); }
   }
