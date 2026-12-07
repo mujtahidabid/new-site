@@ -7,8 +7,8 @@
 
     /* ===== HERO VIDEO CONTROLS (tweak these) ===== */
     --video-opacity: 0.22;                 /* 0 = invisible, 1 = full strength */
-    --video-filter: grayscale(1) contrast(1.1); /* set to 'none' for full colour */
-    --video-blend: multiply;               /* multiply blends it into the paper; use normal if you prefer */
+    --video-filter: none;                  /* grayscale is now baked into the mp4 (cheaper to play) */
+    --video-blend: normal;
     --donut-opacity: 0.11;                 /* big donut behind the links section */
     --donut-size: 1.3vw;                   /* donut scale (font-size of the ascii grid) */
     --donut-y: 25rem;                      /* vertical centre of the donut, measured from the top of the links section */
@@ -45,8 +45,7 @@
     display:flex; justify-content:space-between; align-items:center;
     padding:1.6rem clamp(1.2rem,4vw,3rem);
     z-index:100;
-    mix-blend-mode:difference;
-    color:#fff;
+    color:var(--ink);
   }
   .nav-logo{
     font-family:'Archivo',sans-serif;
@@ -66,7 +65,7 @@
     transition:opacity .3s ease;
   }
   .nav-link:hover{opacity:.6;}
-  .nav-link:focus-visible{outline:2px solid #fff; outline-offset:3px;}
+  .nav-link:focus-visible{outline:2px solid var(--ink); outline-offset:3px;}
 
   /* ---------- hero ---------- */
   .hero{
