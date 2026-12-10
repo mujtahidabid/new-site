@@ -10,7 +10,7 @@
     --video-filter: none;                  /* grayscale is now baked into the mp4 (cheaper to play) */
     --video-blend: normal;
     --donut-opacity: 0.11;                 /* big donut behind the links section */
-    --donut-size: 1.3vw;                   /* donut scale (font-size of the ascii grid) */
+    --donut-size: 1.8vw;                   /* donut scale (font-size of the ascii grid) */
     --donut-y: 25rem;                      /* vertical centre of the donut, measured from the top of the links section */
   }
   *{margin:0;padding:0;box-sizing:border-box;}
@@ -36,6 +36,11 @@
     position:fixed;
     top:0; left:0; width:100%;
     will-change:transform;
+    backface-visibility:hidden;
+  }
+  /* touch devices use normal scrolling */
+  @media (hover:none), (pointer:coarse){
+    #smooth-content{ position:relative; will-change:auto; }
   }
 
   /* ---------- header ---------- */
@@ -86,6 +91,8 @@
     overflow:hidden;
     z-index:0;
     pointer-events:none;
+    contain:strict;
+    transform:translateZ(0);   /* own GPU layer so the video isn't re-rastered with the page */
   }
   .hero-video{
     width:100%; height:100%;
@@ -183,8 +190,8 @@
     white-space:pre;
     pointer-events:none; user-select:none;
   }
-  @media (max-width:1023px){ :root{ --donut-size:2.1vw; --donut-y:22rem; } }
-  @media (max-width:640px){ :root{ --donut-size:3.3vw; --donut-opacity:0.1; --donut-y:17rem; } }
+  @media (max-width:1023px){ :root{ --donut-size:2.95vw; --donut-y:22rem; } }
+  @media (max-width:640px){ :root{ --donut-size:4.6vw; --donut-opacity:0.1; --donut-y:17rem; } }
 
   .work-head{
     display:flex;
