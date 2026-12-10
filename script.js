@@ -2,19 +2,28 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
   const content = document.getElementById('smooth-content');
 
   /* ---- smooth (lerp) scroll ---- */
+  const isTouch = window.matchMedia('(hover:none), (pointer:coarse)').matches;
+
   function initSmoothScroll(){
+    // phones/tablets: native scrolling is smoother than a JS-driven transform on a giant layer
+    if(isTouch){ return; }
     function setHeight(){ document.body.style.height = content.getBoundingClientRect().height + 'px'; }
     setHeight();
     window.addEventListener('resize', setHeight);
+    window.addEventListener('load', setHeight);
+    if('ResizeObserver' in window){ new ResizeObserver(setHeight).observe(content); }
 
-    let current = window.scrollY, target = window.scrollY;
+    let current = window.scrollY, target = window.scrollY, running = false;
     function raf(){
       target = window.scrollY;
       current += (target - current) * 0.085;
+      if(Math.abs(target - current) < 0.1){ current = target; running = false; }  // settled: stop
+      else { requestAnimationFrame(raf); }
       content.style.transform = `translate3d(0, ${-current}px, 0)`;
-      requestAnimationFrame(raf);
     }
-    raf();
+    function kick(){ if(!running){ running = true; requestAnimationFrame(raf); } }
+    window.addEventListener('scroll', kick, {passive:true});
+    kick();
   }
 
   /* ---- hero entrance ---- */
@@ -43,7 +52,7 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
       // save battery: pause when the hero is off-screen
       new IntersectionObserver(es => {
         es[0].isIntersecting ? heroVideo.play().catch(() => {}) : heroVideo.pause();
-      }).observe(heroVideo);
+      }, { rootMargin:'200px 0px' }).observe(heroVideo);
     }
     if(!reduceMotion){ initSmoothScroll(); }
     playHeroEntrance();
