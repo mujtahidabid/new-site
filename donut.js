@@ -4,8 +4,8 @@
     if (!preTag) return;
 
     var A = 1, B = 1;
-    var width = 140;  // chars across (kept ~1.75:1 to offset tall character cells)
-    var height = 80;  // chars down
+    var width = 100;  // chars across (kept ~1.75:1 to offset tall character cells)
+    var height = 57;  // chars down
 
     function renderAsciiFrame() {
         var b = [], z = [];
@@ -18,9 +18,9 @@
             z[k] = 0;
         }
 
-        for (var j = 0; j < 6.28; j += 0.05) {
+        for (var j = 0; j < 6.28; j += 0.06) {
             var ct = Math.cos(j), st = Math.sin(j);
-            for (var i = 0; i < 6.28; i += 0.03) {
+            for (var i = 0; i < 6.28; i += 0.04) {
                 var sp = Math.sin(i), cp = Math.cos(i),
                     h = ct + 2,
                     D = 1 / (sp * h * sA + st * cA + 5),
@@ -42,7 +42,7 @@
 
     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var timer = null;
-    function play() { if (!timer) timer = setInterval(renderAsciiFrame, 60); }
+    function play() { if (!timer) timer = setInterval(renderAsciiFrame, window.matchMedia('(pointer:coarse)').matches ? 100 : 80); }
     function pause() { clearInterval(timer); timer = null; }
 
     renderAsciiFrame();
